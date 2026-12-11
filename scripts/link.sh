@@ -27,6 +27,18 @@ link_file "$DOTFILES/agents/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 link_file "$DOTFILES/agents/skills/commit" "$HOME/.claude/skills/commit"
 link_file "$DOTFILES/agents/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 
+# Delivery workflow skills: Claude Code, Codex and OpenCode
+for skill in flow flow-setup flow-grill flow-implement flow-test flow-review flow-ship flow-monitor flow-worker; do
+  link_file "$DOTFILES/agents/skills/$skill" "$HOME/.claude/skills/$skill"
+  link_file "$DOTFILES/agents/skills/$skill" "$HOME/.codex/skills/$skill"
+  link_file "$DOTFILES/agents/skills/$skill" "$HOME/.config/opencode/skills/$skill"
+done
+
+# Delivery workflow sub-agents: Claude Code only. Other tools open a pane instead.
+for agent in flow-implementer flow-code-reviewer flow-performance-reviewer flow-security-reviewer flow-verifier; do
+  link_file "$DOTFILES/agents/claude/agents/$agent.md" "$HOME/.claude/agents/$agent.md"
+done
+
 # Claude Code rewrites settings.json itself, so the template is only used when there is no settings file yet
 if [ ! -e "$HOME/.claude/settings.json" ]; then
   mkdir -p "$HOME/.claude"
