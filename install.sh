@@ -19,9 +19,12 @@ if test ! $(which brew); then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# Removes .zshrc from $HOME (if it exists) and symlinks the .zshrc file from the .dotfiles
-rm -rf $HOME/.zshrc
-ln -sw $HOME/.dotfiles/.zshrc $HOME/.zshrc
+# Symlink .zshrc from the .dotfiles. An existing .zshrc that is not already
+# our symlink is moved to a timestamped backup first, so nothing is lost.
+if [ -e "$HOME/.zshrc" ] && [ ! -L "$HOME/.zshrc" ]; then
+  mv "$HOME/.zshrc" "$HOME/.zshrc.bak.$(date +%Y%m%d%H%M%S)"
+fi
+ln -sfn "$HOME/.dotfiles/.zshrc" "$HOME/.zshrc"
 
 # Update Homebrew recipes
 brew update
