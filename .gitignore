@@ -1,2 +1,10 @@
 .idea/
 _todo.md
+
+# Secrets and local agent config
+.env
+.env.*
+!.env.example
+*.pem
+**/.claude/settings.local.json
+.mcp-auth/
