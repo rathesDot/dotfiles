@@ -57,7 +57,7 @@ Commands, defined in [workflow.zsh](../workflow.zsh):
 | Command | Run from | What it does |
 | --- | --- | --- |
 | `zproject` | Any Rex pane in the project folder | Names the session after the folder and renames the first window `Orchestrator` |
-| `ztask <name>` | The Orchestrator, on the main worktree | Creates the worktree and branch, opens a window named after the branch, and sets `ORCHESTRATOR_BLOCK` in it |
+| `ztask <name>` | The Orchestrator, on the main worktree | Fetches origin, creates the worktree on a new branch from origin's default branch, opens a window named after the branch, and sets `ORCHESTRATOR_BLOCK` in it. An existing local branch is used as it is. |
 | `zreport <message>` | A task window | Sends `[<folder>] <message>` to the Orchestrator's pane and presses Enter |
 
 ### Starting and finishing a project
