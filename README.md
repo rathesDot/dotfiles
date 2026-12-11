@@ -16,6 +16,11 @@ Setting up your Mac
 8. Restart your computer to finalize the process
 9. Your Mac is now ready to use!
 
+Working setup
+---
+
+How the agent setup and the Rex workflow fit together, and how to take it over on a new machine, is in [docs/workflow.md](docs/workflow.md).
+
 License
 ---
 The MIT License (MIT). Please see [License File](LICENSE) for more information.
