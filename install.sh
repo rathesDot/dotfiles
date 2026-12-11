@@ -43,8 +43,8 @@ ln -sfn "$HOME/.dotfiles/.gitignore" "$HOME/.gitignore"
 git config --global core.excludesFile "$HOME/.gitignore"
 
 # Create a Developer and Herd directories
-mkdir $HOME/Developer
-mkdir $HOME/Herd
+mkdir -p "$HOME/Developer"
+mkdir -p "$HOME/Herd"
 
 # Symlink the Mackup config file to the home directory
 ln -s ./.dotfiles/mackup.cfg $HOME/.mackup.cfg
