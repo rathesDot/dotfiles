@@ -47,6 +47,7 @@ ztask() {
     git worktree add "$wt_path" "$name" || return 1
   else
     git worktree add -b "$name" "$wt_path" || return 1
+    git config "branch.$name.ztaskCreated" true
   fi
 
   if [ -z "$REX_BLOCK" ]; then
