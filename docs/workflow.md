@@ -47,7 +47,7 @@ The setup is one Rex session per project, with one window per task and panes for
 | --- | --- |
 | Project | A session, named after the project folder |
 | Orchestrator | The first window of the project session, on the main worktree |
-| Task | A window named after the branch (or ticket ID), with its own worktree |
+| Task | A window labelled `— <branch>` (or `— <ticket ID>`), with its own worktree |
 | Extra terminals for a task | Panes inside that task's window |
 
 Worktrees live at `~/Developer/worktrees/<repo>/<folder>`. The folder is the lowercased branch name with `/` replaced by `-`. For example, `rathes/core-1234` gets the folder `rathes-core-1234`.
@@ -57,7 +57,7 @@ Commands, defined in [workflow.zsh](../workflow.zsh):
 | Command | Run from | What it does |
 | --- | --- | --- |
 | `zproject` | Any Rex pane in the project folder | Names the session after the folder and renames the first window `Orchestrator` |
-| `ztask <name>` | The Orchestrator, on the main worktree | Fetches origin, creates the worktree on a new branch from origin's default branch, opens a window named after the branch, and sets `ORCHESTRATOR_BLOCK` in it. An existing local branch is used as it is. |
+| `ztask <name>` | The Orchestrator, on the main worktree | Fetches origin, creates the worktree on a new branch from origin's default branch, opens a window labelled `— <branch>`, and sets `ORCHESTRATOR_BLOCK` in it. An existing local branch is used as it is. |
 | `zreport <message>` | A task window | Sends `[<folder>] <message>` to the Orchestrator's pane and presses Enter |
 
 ### Starting and finishing a project

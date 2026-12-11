@@ -11,6 +11,8 @@ These apply to every session. Sections with a condition apply only when it holds
 
 Applies when `REX_BLOCK` is set, which means you are running inside a Rex pane.
 
+Tab labels: task windows are labelled `— <branch>` (an em dash and a space, then the branch name). `ztask` sets this label. The Orchestrator's window keeps the plain name `Orchestrator`. Don't rename tabs by hand.
+
 ### If you are the Orchestrator
 
 You are the Orchestrator when `ORCHESTRATOR_BLOCK` is not set and you are on the main worktree of a project.
