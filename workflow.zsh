@@ -4,8 +4,8 @@
 #                     session after the folder and renames the first window Orchestrator.
 # ztask NAME          Run from the main worktree. Fetches origin and creates a worktree at
 #                     ~/Developer/worktrees/<repo>/<name>, branched from origin's default
-#                     branch. Opens a window named NAME in this session, and tells that
-#                     window where replies go.
+#                     branch. Opens a window labelled "— NAME" in this session, and tells
+#                     that window where replies go.
 # zreport MESSAGE     Run inside a task window. Sends MESSAGE to the Orchestrator's pane.
 
 zproject() {
@@ -61,7 +61,7 @@ ztask() {
     echo "ztask: worktree created at $wt_path (not inside Rex, so no window opened)" >&2
     return 0
   fi
-  rex window new "$name" --cwd "$wt_path" --env "ORCHESTRATOR_BLOCK=$REX_BLOCK"
+  rex window new "— $name" --cwd "$wt_path" --env "ORCHESTRATOR_BLOCK=$REX_BLOCK"
 }
 
 zreport() {
