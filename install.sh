@@ -42,6 +42,18 @@ chsh -s "$ZSH_PATH"
 ln -sfn "$HOME/.dotfiles/.gitignore" "$HOME/.gitignore"
 git config --global core.excludesFile "$HOME/.gitignore"
 
+# Link shared agent instructions and skills into Claude Code's config.
+# A real file or directory already in the way is moved to a timestamped backup first.
+link_file() {
+  mkdir -p "$(dirname "$2")"
+  if [ -e "$2" ] && [ ! -L "$2" ]; then
+    mv "$2" "$2.bak.$(date +%Y%m%d%H%M%S)"
+  fi
+  ln -sfn "$1" "$2"
+}
+link_file "$HOME/.dotfiles/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+link_file "$HOME/.dotfiles/agents/skills/commit" "$HOME/.claude/skills/commit"
+
 # Create a Developer and Herd directories
 mkdir -p "$HOME/Developer"
 mkdir -p "$HOME/Herd"
