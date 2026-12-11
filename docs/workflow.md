@@ -27,7 +27,9 @@ How this Mac is set up and how I work on projects. Read this first on a new mach
 
 | Path in repo | Linked to | Purpose |
 | --- | --- | --- |
-| `agents/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` | Shared instructions. Still empty. |
+| `agents/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` | Shared instructions: commits, the Rex task workflow, and the delivery workflow |
+| `agents/skills/flow*/` | `~/.claude/skills/`, `~/.codex/skills/`, `~/.config/opencode/skills/` | Delivery workflow skills (see section 5) |
+| `agents/claude/agents/flow-*.md` | `~/.claude/agents/` | Delivery workflow sub-agents, Claude Code only |
 | `agents/skills/commit/` | `~/.claude/skills/commit` | `/commit`: gitmoji, atomic commits, one-line messages, no attribution |
 | `agents/claude/statusline.sh` | `~/.claude/statusline.sh` | Status line: model and usage limits |
 | `agents/claude/settings.template.json` | copied to `~/.claude/settings.json` only if that file doesn't exist | Plugins, status line, UI settings |
@@ -76,3 +78,48 @@ The rules that agents follow for tasks, the Orchestrator, and cleanup are in `ag
 - `ztask` opens task windows with focus. Change `rex window new` in `workflow.zsh` if you'd rather keep the Orchestrator focused.
 - `zreport` sends one line. Multi-line replies have to be split up.
 - The session name is the folder name exactly as it is on disk, so capitalization is kept.
+
+## 5. Delivery workflow
+
+A set of `flow` skills takes work from idea to merged PR, with a verification report and monitoring after the merge. They work in any project, because each project's details live in a profile outside git.
+
+| Skill | Phase |
+| --- | --- |
+| `flow` | Entry point. Works out where the work stands from evidence, and routes it. `flow status` reports without changing anything. |
+| `flow-setup` | First-run setup: detects tools, asks only what it can't detect, and saves profiles |
+| `flow-grill` | Turns an idea into an approved plan, in numbered rounds of questions |
+| `flow-implement` | Implements the plan in a worktree, with small commits and a ready PR |
+| `flow-test` | Proves each acceptance criterion, and posts a verification report to the PR |
+| `flow-review` | Runs review bots and reviewer sub-agents, and fixes real findings. At most three fix rounds. |
+| `flow-ship` | Hands the PR back with a verdict and the hand-check list. I merge. |
+| `flow-monitor` | Watches the rollout window, alerts on regression, and cleans up after a healthy rollout |
+| `flow-worker` | Runs implement through monitor for one task in its own window |
+
+### The plan gate
+
+The plan is approved once, in `flow-grill`. After that, the work runs without check-ins until "PR ready with a verification report". It stops only for the cases listed in `flow`.
+
+### Where things live
+
+| What | Where |
+| --- | --- |
+| Machine profile (terminal app, worktree root, alerts, sub-agent model) | `~/.config/flow/machine.md` |
+| Project profile (tracker, commands, PR rules, bots, environments, monitoring) | `~/.config/flow/projects/<host>-<owner>-<repo>.md` |
+| Run log and in-flight list | `~/.local/state/flow/` |
+| Plan record and `Workflow state:` line | The project's issue tracker or plan document |
+
+Profiles are plain Markdown and live outside every repo, so nothing needs to be added to gitignore. Templates are in `agents/skills/flow/references/profile-templates.md`.
+
+### Sub-agents and other tools
+
+Claude Code uses the `flow-*` sub-agents. Codex and OpenCode don't have sub-agents, so the skills open a new pane running the same agent with the same brief. The commands for each terminal app are in `agents/skills/flow/references/terminal-apps.md`.
+
+### Resetting
+
+- To re-run setup, say `flow-setup --edit`. Profiles are edited in place.
+- To forget a machine or project, delete its profile in `~/.config/flow`. The next run asks again.
+- To clear the run log and in-flight list, delete files in `~/.local/state/flow/`. Check that no task is still in flight first.
+
+### Tier defaults
+
+See `agents/skills/flow/references/tiers.md`. The defaults there are a first draft, and a project profile can change them.

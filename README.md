@@ -19,7 +19,7 @@ Setting up your Mac
 Working setup
 ---
 
-How the agent setup and the Rex workflow fit together, and how to take it over on a new machine, is in [docs/workflow.md](docs/workflow.md).
+How the agent setup and the Rex workflow fit together, and how to take it over on a new machine, is in [docs/workflow.md](docs/workflow.md). The delivery workflow (`flow` skills) is described in its section 5.
 
 License
 ---
