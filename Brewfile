@@ -25,6 +25,11 @@ brew 'mackup'
 brew 'nvm'
 brew 'svn'
 
+# Tools the agentic workflow relies on
+brew 'gh'
+brew 'jq'
+brew 'ripgrep'
+
 brew 'python'
 brew 'pipenv'
 brew 'flake8'
