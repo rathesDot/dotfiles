@@ -33,7 +33,10 @@ brew update
 brew bundle
 
 # Make ZSH the default shell environment
-chsh -s $(which zsh)
+# chsh only accepts shells listed in /etc/shells, so add the Homebrew zsh first
+ZSH_PATH="$(which zsh)"
+grep -qx "$ZSH_PATH" /etc/shells || echo "$ZSH_PATH" | sudo tee -a /etc/shells > /dev/null
+chsh -s "$ZSH_PATH"
 
 # copy global gitignore files
 cp .gitignore $HOME/.gitignore  
