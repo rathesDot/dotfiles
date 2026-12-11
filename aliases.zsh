@@ -7,7 +7,14 @@ alias weather="curl -4 http://wttr.in"
 alias shrug="echo '¯\_(ツ)_/¯' | pbcopy"
 
 # Directories
-alias dotfiles="cd $DOTFILES"
+# No argument: go to the repo. doctor: check this Mac. sync: pull and re-link.
+dotfiles() {
+  case "$1" in
+    doctor) sh "$DOTFILES/scripts/doctor.sh" ;;
+    sync) git -C "$DOTFILES" pull --ff-only && sh "$DOTFILES/scripts/link.sh" ;;
+    *) cd "$DOTFILES" ;;
+  esac
+}
 alias library="cd $HOME/Library"
 
 alias h="cd $HOME/Herd"
