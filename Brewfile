@@ -29,6 +29,7 @@ brew 'svn'
 brew 'gh'
 brew 'jq'
 brew 'ripgrep'
+brew 'opencode'
 
 brew 'python'
 brew 'pipenv'
@@ -36,19 +37,26 @@ brew 'flake8'
 brew 'yapf'
 
 # Apps
-cask 'cursor'
 cask 'figma'
 cask 'ghostty'
+cask 'granola'
 cask 'httpie'
 cask 'herd'
+cask 'herdr-app'
 cask 'microsoft-edge'
 cask 'notion'
 cask 'raycast'
+cask 'rex-app'
 cask 'screen-studio'
 cask 'slack'
-cask 'spotify'
 cask 'tableplus'
+cask 'wispr-flow'
 cask 'zoom'
+
+# Claude and other coding agents
+cask 'claude'
+cask 'claude-code'
+cask 'codex'
 
 # Fonts
 cask 'font-cascadia-code'
