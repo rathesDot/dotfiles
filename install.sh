@@ -38,8 +38,9 @@ ZSH_PATH="$(which zsh)"
 grep -qx "$ZSH_PATH" /etc/shells || echo "$ZSH_PATH" | sudo tee -a /etc/shells > /dev/null
 chsh -s "$ZSH_PATH"
 
-# copy global gitignore files
-cp .gitignore $HOME/.gitignore  
+# Symlink the global gitignore and point git at it, so the patterns apply everywhere
+ln -sfn "$HOME/.dotfiles/.gitignore" "$HOME/.gitignore"
+git config --global core.excludesFile "$HOME/.gitignore"
 
 # Create a Developer and Herd directories
 mkdir $HOME/Developer
