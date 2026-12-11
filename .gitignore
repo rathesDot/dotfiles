@@ -7,4 +7,10 @@ _todo.md
 !.env.example
 *.pem
 **/.claude/settings.local.json
+**/.claude/history.jsonl
+**/.claude.json
+**/.claude.json.backup
 .mcp-auth/
+**/.aws/
+**/.railway/
+**/.npmrc
